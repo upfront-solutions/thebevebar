@@ -10,17 +10,21 @@
   var CUP = { '12oz': 5, '16oz': 7 };
   var MIN_CUPS = 50, CART_RENTAL = 500, HOURLY = 100, KEG = 50, JUG = 50, BUNDLE = 10, BASE_HOURS = 2;
   var PACKAGES = {
-    package1: { name: 'Package One', cups: 75, price: { '12oz': 875, '16oz': 1025 }, perks: 'Free customized cup stickers · Self-serve' },
+    package1: { name: 'Package One', cups: 75, price: { '12oz': 875, '16oz': 1025 }, perks: 'Self-serve' },
     package2: { name: 'Package Two', cups: 100, price: { '12oz': 1000, '16oz': 1200 }, perks: 'Free customized cup stickers · Free 2-hr barista' }
   };
   // Sold in packs with a +/- counter, fixed price per pack.
   var PACKS = [
-    { id: 'toppers', name: 'Edible Drink Toppers', pieces: 50, price: 34 },
-    { id: 'stirrers', name: 'Drink Stirrers', pieces: 25, price: 30 }
+    { id: 'toppers', name: 'Edible Drink Toppers', pieces: 50, price: 34, note: 'made of wafer paper' }
   ];
+  // 6" custom swizzle sticks: $1.75 each, sold in sets of 20 / 30 / 40 / 50
+  var SWIZZLE = { name: '6" Custom Swizzle Sticks', each: 1.75, sets: [20, 30, 40, 50] };
+  // Customized cup stickers (die-cut + assembly): $1 per cup stickered, free with Package Two
+  var STICKER = 1;
   var CUSTOM = [
     { id: 'sign', name: 'Vinyl Signage', note: '', price: 55, from: true },
     { id: 'wrap', name: 'Vinyl Wrap', note: '', price: 100, from: true },
+    { id: 'stickers', name: 'Customized Cup Stickers', note: '', price: STICKER, perCup: true },
     { id: 'garland', name: 'Balloon Garland', note: '', price: 250, from: true },
     { id: 'printer', name: 'Drink Printer', note: '', price: 200, from: false, per2h: true }
   ];
@@ -56,7 +60,7 @@
     if (t.total === 0) return 'complimentary travel';
     return money(t.total) + ' travel' + (t.time ? ' (mileage + drive time)' : '');
   }
-  function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+  function money(n) { n = Number(n); return '$' + (n % 1 ? n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : n.toLocaleString('en-US')); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function miFrom(lat, lon) {
     var R = 3958.8, r = Math.PI / 180;
@@ -85,7 +89,7 @@
     var f = {
       leadId: uid(), eventType: '', eventDate: '', eventDateText: '', start: '', hours: 2, guests: '',
       address: '', lat: null, lon: null, miles: null, eventSpace: '',
-      serviceType: '', cupSize: '', packageChoice: '', customCups: '', extraCups: 0, toppers: 0, stirrers: 0,
+      serviceType: '', cupSize: '', packageChoice: '', customCups: '', extraCups: 0, toppers: 0, swizzle: '',
       baristas: 0, kegSwaps: 0, jugs: 0, bundles: 0, customizations: [],
       name: '', email: '', phone: '', howHeard: '', notes: ''
     };
@@ -94,6 +98,11 @@
     function guests() { return parseInt(f.guests, 10) || 0; }
     function minBaristas() { return guests() >= 100 ? 1 : 0; }
     function byGallon() { return f.serviceType === 'By the Gallon'; }
+    function cupsServed() {
+      var pkg = PACKAGES[f.packageChoice];
+      if (pkg) return pkg.cups + extraCups();
+      return Math.max(parseInt(f.customCups, 10) || MIN_CUPS, MIN_CUPS);
+    }
     function extraCups() { return PACKAGES[f.packageChoice] ? (parseInt(f.extraCups, 10) || 0) : 0; }
     function packsText() {
       return PACKS.filter(function (p) { return +f[p.id] > 0; }).map(function (p) { return p.name + ' × ' + f[p.id]; });
@@ -121,13 +130,15 @@
       }
       if (byGallon() && f.jugs) add('Partea Jug, Full Gallon (' + f.jugs + ')', f.jugs * JUG);
       if (byGallon() && f.bundles) add('Partea Jug, Add On Bundle (' + f.bundles + ')', f.bundles * BUNDLE);
+      if (+f.swizzle) add(SWIZZLE.name + ' (set of ' + f.swizzle + ')', +f.swizzle * SWIZZLE.each);
       PACKS.forEach(function (p) {
         var n = +f[p.id] || 0;
         if (n) add(p.name + ' (' + n + ' pack' + (n > 1 ? 's' : '') + ' of ' + p.pieces + ')', n * p.price);
       });
       f.customizations.forEach(function (id) {
         var c = CUSTOM.filter(function (x) { return x.id === id; })[0];
-        if (c && c.per2h) { var blocks = Math.max(1, Math.floor(f.hours / 2)); add(c.name + ' (' + f.hours + ' hrs)', blocks * c.price); }
+        if (c && c.perCup) { if (f.packageChoice !== 'package2') add(c.name + ' (' + cupsServed() + ' cups × ' + money(c.price) + ')', cupsServed() * c.price); }
+        else if (c && c.per2h) { var blocks = Math.max(1, Math.floor(f.hours / 2)); add(c.name + ' (' + f.hours + ' hrs)', blocks * c.price); }
         else if (c) add(c.name + (c.from ? ' (starting at)' : ''), c.price);
       });
       var tv = travel(f.miles);
@@ -252,11 +263,13 @@
           row('baristas', 'Barista', '$100/hr each for your ' + f.hours + ' hrs · up to 2', mb, 2, baristaNote()) +
           (byGallon() ? row('jugs', 'Partea Jug, Full Gallon', '$50 each · 1 gallon drink of choice', 0, 30) +
             row('bundles', 'Partea Jug, Add On Bundle', '$10 each · 32 oz topping + (20) 12oz cups, lids & straws', 0, 30) : '') +
-          PACKS.map(function (p) { return row(p.id, p.name, money(p.price) + ' per pack of ' + p.pieces, 0, 20); }).join('') + '</div>';
-        h += field('Customizations', '<p class="hint" style="margin:0 0 8px">Customized cup stickers are free with Package One and Two.</p><div class="chips">' + CUSTOM.map(function (c) {
+          PACKS.map(function (p) { return row(p.id, p.name, money(p.price) + ' per pack of ' + p.pieces + (p.note ? ' · ' + p.note : ''), 0, 20); }).join('') +
+          '<div class="row"><div><b>' + SWIZZLE.name + '</b><small>' + money(SWIZZLE.each) + ' each · sets of 20, 30, 40, or 50</small></div>' +
+          '<select class="in swizzle" data-k="swizzle" aria-label="Swizzle stick set"><option value="">None</option>' + SWIZZLE.sets.map(function (n) { return '<option value="' + n + '"' + (String(f.swizzle) === String(n) ? ' selected' : '') + '>' + n + ' · ' + money(n * SWIZZLE.each) + '</option>'; }).join('') + '</select></div>' + '</div>';
+        h += field('Customizations', '<p class="hint" style="margin:0 0 8px">' + (f.packageChoice === 'package2' ? 'Customized cup stickers are included with Package Two.' : 'Customized cup stickers are $1 per cup, or free with Package Two.') + '</p><div class="chips">' + CUSTOM.filter(function (c) { return !(c.perCup && f.packageChoice === 'package2'); }).map(function (c) {
           var qty = c.note ? ' (' + c.note.replace(' pieces', '') + ')' : '';
-          return '<button type="button" class="chip' + (f.customizations.indexOf(c.id) > -1 ? ' on' : '') + '" data-multi="' + c.id + '">' + c.name + qty + ' · ' + money(c.price) + (c.from ? '+' : '') + (c.per2h ? ' per 2 hrs' : '') + '</button>';
-        }).join('') + '</div>', 'optional, select any');
+          return '<button type="button" class="chip' + (f.customizations.indexOf(c.id) > -1 ? ' on' : '') + '" data-multi="' + c.id + '">' + c.name + qty + ' · ' + money(c.price) + (c.from ? '+' : '') + (c.per2h ? ' per 2 hrs' : '') + (c.perCup ? '/cup' : '') + '</button>';
+        }).join('') + '</div><p class="hint fine">*Customized items use designs from you. Send us your design for an accurate quote.</p>', 'optional, select any');
       } else if (page === 4) {
         h += '<h3>Where should we send your estimate?</h3>';
         h += field('Name', input('name', 'text', 'Full name', ' autocomplete="name"'));

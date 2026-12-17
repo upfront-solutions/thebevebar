@@ -913,3 +913,6 @@ h2.t-script, .t-script { margin: 0; font-family: var(--script); font-weight: 400
 .how__step--one .how__sugar .how__note { text-wrap: balance; }
 @media (min-width: 641px) { .how__step--one .how__sugar .how__note { max-width: 40ch; } }
 @media (max-width: 640px) { .how__step--one .how__sugar .how__note { max-width: 34ch; font-size: 15.5px; text-wrap: pretty; } .how__step--one .how__sugar { padding-right: 18px; } .how__step .how__note { max-width: 34ch; } }
+/* Booking: swizzle stick set picker + the small "designs from you" line */
+.book select.swizzle { width: auto; min-width: 136px; flex: none; padding-block: 8px; font-size: 14px; }
+.book .hint.fine { margin: 10px 0 0; font-size: 11.5px; color: #8a847c; }
