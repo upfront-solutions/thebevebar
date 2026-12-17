@@ -8,8 +8,9 @@
   --ink: #111111;
   --muted: rgba(0, 0, 0, 0.62);
   --line: rgba(0, 0, 0, 0.14);
-  --serif: "Libre Baskerville", Baskerville, "Baskerville Old Face", Georgia, serif;
-  --sans: "Open Sans", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
+  --sans: Montserrat, "Helvetica Neue", Arial, sans-serif;
+  --script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive; /* lowercase section titles, from the Canva design */
   --hand: Baskerville, "Libre Baskerville", "Baskerville Old Face", Georgia, serif; /* used italic for all the notes */
   --note: #333333;
   /* nav unit: phone = 100vw/700, capped for desktop */
@@ -441,7 +442,7 @@ textarea.in { height: 96px; padding: 12px 14px; resize: vertical; line-height: 1
 .menu-cat, #seasonal, #partea { scroll-margin-top: calc(var(--nav-h) + 56px); }
 .menu-cat { max-width: 1120px; margin: 0 auto; padding: 48px max(16px, env(safe-area-inset-left, 0px)) 20px; }
 .menu-cat + .menu-cat { border-top: 1px solid var(--line); }
-.script { margin: 0; text-align: center; font-family: var(--hand); font-style: italic; font-weight: 400; font-size: clamp(44.2px, 10vw, 71.4px); line-height: 1.05; }
+.script { margin: 0; text-align: center; font-family: var(--script); font-style: normal; font-weight: 400; font-size: clamp(44.2px, 10vw, 71.4px); line-height: 1.05; }
 .kicker { margin: 5.1px 0 0; text-align: center; font-family: var(--serif); font-size: clamp(12.8px, 2.4vw, 16.1px); letter-spacing: .3em; text-transform: uppercase; }
 .drinks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(11.9px, 2.6vw, 27.2px); margin-top: 30px; }
 @media (max-width: 760px) { .drinks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -682,7 +683,7 @@ html { scroll-behavior: smooth; }
 .jug__note { max-width: 420px; margin: 28px auto 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 12.5px; line-height: 1.5; text-transform: none; letter-spacing: 0; }
 .jug__note b { font-weight: 700; }
 @media (max-width: 520px) { .jugs { grid-template-columns: 1fr; } }
-.section > h2.script { margin: 0; font-family: var(--hand); font-style: italic; font-size: clamp(44.2px, 10vw, 71.4px); line-height: 1.05; }
+.section > h2.script { margin: 0; font-family: var(--script); font-style: normal; font-size: clamp(44.2px, 10vw, 71.4px); line-height: 1.05; }
 
 /* ---------- How it works ---------- */
 .how {
@@ -690,7 +691,7 @@ html { scroll-behavior: smooth; }
   padding-block: calc(64 * var(--t)) calc(70 * var(--t));
   padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
 }
-.how__title { margin: 0; font-family: var(--hand); font-style: italic; font-weight: 400; font-size: clamp(40px, 9vw, 64px); line-height: 1.05; }
+.how__title { margin: 0; font-family: var(--script); font-style: normal; font-weight: 400; font-size: clamp(40px, 9vw, 64px); line-height: 1.05; }
 .how__kicker { margin: 10px 0 0; font-size: 11px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .how__steps {
   list-style: none; padding: 0; margin: clamp(30px, 6vw, 48px) auto 0; max-width: 980px;
@@ -725,7 +726,7 @@ html { scroll-behavior: smooth; }
 /* ---------- About us ---------- */
 .about__head { text-align: center; padding-block: 52px 30px; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
 .about__kicker { margin: 0; font-size: 11px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
-.about__title { margin: 12px 0 0; font-family: var(--hand); font-style: italic; font-weight: 400; font-size: clamp(40px, 9vw, 68px); line-height: 1.05; text-wrap: balance; }
+.about__title { margin: 12px 0 0; font-family: var(--script); font-style: normal; font-weight: 400; font-size: clamp(40px, 9vw, 68px); line-height: 1.05; text-wrap: balance; }
 .about__photo { margin: 0 auto; max-width: 1180px; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
 .about__photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
 .about__story { max-width: 640px; margin: 0 auto; padding-block: 44px 76px; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
@@ -733,3 +734,76 @@ html { scroll-behavior: smooth; }
 .about__story .about__sign { margin-top: 30px; font-family: var(--hand); font-style: italic; font-size: 22px; line-height: 1.4; text-align: center; }
 .about__story .ctas { justify-content: center; margin-top: 30px; }
 .footer__contact a[href^="tel"], .drawer__foot a[href^="tel"] { text-decoration: none; }
+/* About: newspaper layout on desktop, photo half width with the story wrapping around it */
+.about__story .about__photo { padding-inline: 0; margin: 0 0 32px; }
+@media (min-width: 900px) {
+  .about__story { max-width: 1080px; padding-block: 20px 84px; }
+  .about__story::after { content: ""; display: table; clear: both; }
+  .about__story .about__photo { float: right; width: 42%; margin: 6px 0 18px 44px; }
+  .about__story > p:first-of-type::first-letter { float: left; font-family: var(--serif); font-size: 64px; line-height: .9; padding: 6px 10px 0 0; }
+  .about__story .about__sign, .about__story .ctas { clear: both; }
+  .about__cols { clear: both; columns: 2; column-gap: 48px; padding-top: 28px; border-top: 1px solid var(--line); margin-top: 8px; }
+  .about__cols p { break-inside: avoid; }
+}
+
+
+/* ================= Canva design pass ================= */
+/* Lowercase cursive section titles */
+h2.t-script, .t-script { margin: 0; font-family: var(--script); font-weight: 400; font-style: normal; font-size: clamp(42px, 8.4vw, 64px); line-height: 1.1; letter-spacing: 0; text-transform: none; }
+.serve__sub { margin: 10px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(13px, 2.2vw, 16px); letter-spacing: .26em; text-transform: uppercase; }
+.book-section h2.t-script { text-align: center; }
+
+/* How it works, typography from the Canva page */
+.how__kicker { margin: 14px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(16px, 3vw, 26px); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+.how__intro { max-width: 640px; margin: 12px auto 0; font-family: var(--serif); font-size: clamp(16px, 2.2vw, 18px); line-height: 1.45; color: #4a4642; }
+.how__num { font-family: var(--sans); font-size: 10.5px; font-weight: 500; letter-spacing: .28em; color: #8a847c; }
+.how__step h3 { font-family: var(--sans); font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.55; }
+.how__note { font-family: var(--serif); font-style: italic; font-size: 15.5px; color: #7a746c; }
+.how__end { font-family: var(--script); font-size: 26px; line-height: 1.25; }
+.how__sugar h3 { font-family: var(--serif); font-weight: 500; font-size: 19px; letter-spacing: .14em; text-transform: uppercase; }
+.how__sugar li { font-family: var(--sans); font-size: 10.5px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.how__sugar li b { font-weight: 600; color: var(--ink); }
+@media (min-width: 900px) { .how__sugar { max-width: 760px; } .how__sugar .how__note { max-width: 640px; } }
+
+/* Menu: intro, signature drinks, option lists */
+.page-head p.lede { font-family: var(--serif); font-style: italic; font-size: clamp(16px, 2.1vw, 19px); line-height: 1.45; }
+@media (min-width: 900px) { .page-head p.lede { max-width: 900px; } }
+.page-title { font-family: var(--serif); font-weight: 500; }
+.kicker { font-family: var(--serif); font-weight: 500; letter-spacing: .34em; }
+.drink h3 { font-family: var(--sans); font-weight: 600; font-size: clamp(10.5px, 1.3vw, 12.5px); letter-spacing: .12em; }
+.drink__desc { font-family: var(--serif); font-size: clamp(13px, 1.4vw, 14.5px); color: #444; }
+.opts--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opts--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; margin-inline: auto; }
+@media (max-width: 760px) { .opts--3, .opts--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 18px; } }
+.opt h3 { margin: 0 auto 16px; max-width: 260px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-family: var(--serif); font-weight: 500; font-size: clamp(16px, 2vw, 21px); letter-spacing: .12em; line-height: 1.2; }
+.opts--toppings h3 { padding-bottom: 12px; }
+.opt li { font-family: var(--sans); font-weight: 500; font-size: 10.5px; letter-spacing: .16em; line-height: 2.25; }
+.opt__sub { font-family: var(--sans); font-weight: 600; font-size: 10.5px; letter-spacing: .16em; margin-bottom: 16px; }
+.opt__note { font-family: var(--serif); font-size: 13.5px; color: #555; max-width: 260px; }
+
+/* Seasonal */
+#seasonal { padding-bottom: 56px; border-bottom: 1px solid var(--line); max-width: 1000px; margin-inline: auto; }
+.view-link { display: inline-block; margin-top: 18px; font-family: var(--serif); font-weight: 600; font-size: 17px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.view-link:hover { border-color: var(--ink); }
+
+/* Partea menu */
+#partea { text-align: center; }
+.partea__note { margin: 10px 0 0; font-family: var(--serif); font-style: italic; font-size: 16px; color: #6a645c; }
+.partea { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; max-width: 1000px; margin: 40px auto 0; text-align: left; }
+@media (max-width: 760px) { .partea { grid-template-columns: 1fr; max-width: 420px; gap: 34px; } }
+.pcol h3 { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); text-align: center; font-family: var(--serif); font-weight: 500; font-size: clamp(17px, 2vw, 21px); letter-spacing: .12em; text-transform: uppercase; }
+.pcol__meta { margin: 0 0 12px; text-align: center; font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #8a847c; }
+.prow { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; }
+.prow__name { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.prow__dots { flex: 1; border-bottom: 1px dotted rgba(0,0,0,.3); transform: translateY(-3px); }
+.prow__price { font-family: var(--serif); font-size: 17px; font-weight: 500; }
+.prow__sub { margin: 4px 0 0; font-size: 10px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #8a847c; line-height: 1.7; }
+
+/* About */
+.about__story > p:first-of-type::first-letter { font-family: var(--serif); }
+.about__story .about__sign { font-family: var(--serif); font-style: italic; font-size: 24px; }
+.about__story p { font-weight: 400; font-size: 15.5px; }
+/* Montserrat runs wider than Open Sans: keep body copy at a calm size */
+.tap__copy p, .serve p, .event p:not(.kicker), .custom p { font-size: clamp(13px, calc(14.5 * var(--t)), 16.5px); line-height: 1.65; }
+.tap__copy h2.t-script { font-size: clamp(34px, 7vw, 60px); }
+.custom em { font-family: var(--serif); font-style: italic; font-size: 1.1em; }
