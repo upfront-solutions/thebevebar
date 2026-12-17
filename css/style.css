@@ -856,3 +856,45 @@ h2.t-script, .t-script { margin: 0; font-family: var(--script); font-weight: 400
 }
 .event h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; }
 @media (max-width: 520px) { .tap__copy h2.t-script { font-size: clamp(21px, 6.4vw, 30px); } }
+
+/* How it works: sugar level lives in step one's box */
+.how__step--one { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; justify-items: stretch; }
+.how__step--one > div { padding: 30px 22px 28px; display: grid; justify-items: center; align-content: start; gap: 8px; }
+.how__step--one .how__sugar { max-width: none; margin: 0; }
+.how__step--one .how__main { padding-right: 6px; } .how__step--one .how__sugar { padding-left: 6px; }
+.how__step--one .how__sugar h3 { font-size: 15px; letter-spacing: .14em; }
+.how__step--one .how__sugar .how__note { margin: 0; font-size: 14px; max-width: 30ch; }
+.how__step--one .how__sugar ul { display: grid; gap: 2px; margin: 6px 0 0; justify-items: center; }
+.how__step--one .how__sugar li { border: 0; border-radius: 0; padding: 0; font-size: 10px; letter-spacing: .16em; line-height: 1.9; }
+.how__step--one .how__sugar li b { display: inline-block; min-width: 3.2em; text-align: right; margin-right: 6px; }
+@media (max-width: 640px) {
+  .how__step--one { grid-column: auto; grid-template-columns: 1fr; padding: 0; }
+  .how__step--one .how__main { grid-template-columns: 44px 1fr; justify-items: start; text-align: left; column-gap: 16px; row-gap: 3px; padding: 18px 18px 6px; }
+  .how__step--one .how__main .how__icon { grid-row: span 3; margin: 2px 0 0; width: 38px; height: 38px; }
+  .how__step--one .how__sugar { border-left: 0; padding: 8px 18px 20px 78px; justify-items: start; text-align: left; }
+  .how__step--one .how__sugar ul { justify-items: start; }
+  .how__step--one .how__sugar li b { text-align: left; }
+}
+
+/* Nav: a little room between the menu button and the logo */
+.nav__logo { left: calc(104 * var(--u)); }
+
+/* Subtle fade-in as sections scroll into view (only once JS is running; off for reduced motion) */
+.js-fade .fade { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s ease; }
+.js-fade .fade.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js-fade .fade { opacity: 1; transform: none; transition: none; } }
+/* what's on tap?: roomier text column on desktop */
+@media (min-width: 900px) {
+  .tap { width: min(100%, 1040px); grid-template-columns: 430px minmax(0, 1fr); }
+  .tap__copy { padding: 0 48px 0 72px; }
+  .tap__copy p { max-width: 520px; }
+}
+/* what's on tap? buttons: under the text on desktop, full width under the video on phones */
+.tap { grid-template-areas: "media copy" "media ctas"; }
+.tap__media { grid-area: media; } .tap__copy { grid-area: copy; align-self: end; }
+.tap__ctas { grid-area: ctas; align-self: start; margin: calc(28 * var(--t)) 0 0; padding: 0 max(16px, calc(74 * var(--t))) 0 calc(48 * var(--t)); }
+@media (min-width: 900px) { .tap__ctas { padding: 0 48px 0 72px; } }
+@media (max-width: 520px) {
+  .tap { grid-template-areas: "media copy" "ctas ctas"; }
+  .tap__ctas { justify-content: center; padding: 0 16px; margin: 22px 0 6px; }
+}

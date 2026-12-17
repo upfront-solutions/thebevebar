@@ -228,3 +228,22 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   layout();
 })();
+
+/* Subtle fade-ins: each section (and each event row) fades up the first time it scrolls into view */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sel = 'main > section:not(.hero), .events > .event, .menu-cat, .about__head, .about__story';
+  var els = [].slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.closest('.hero'); });
+  if (!els.length) return;
+  document.documentElement.classList.add('js-fade');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  els.forEach(function (el) {
+    el.classList.add('fade');
+    var r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('is-in');
+    io.observe(el);
+  });
+})();

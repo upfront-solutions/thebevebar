@@ -31,7 +31,7 @@
 <header class="nav">
   <div class="nav__inner">
     <button class="nav__menu" type="button" aria-label="Open site navigation" aria-expanded="false" aria-controls="drawer">
-      <span class="nav__bars" aria-hidden="true"></span><span>EXPLORE</span>
+      <span class="nav__bars" aria-hidden="true"></span><span>NAV</span>
     </button>
     <a class="nav__logo" href="index.html" aria-label="The Beve Bar home" style="opacity:0"><img src="images/logo-nav.png" alt="The Beve Bar" width="260" height="45"></a>
     <a class="pill pill--solid nav__book" href="quote.html">Book us</a>
@@ -102,11 +102,12 @@
     <h2 class="t-script">what’s on tap?</h2>
     <p>The Beve Bar offers the best modern drink catering experience with delicious homemade tea, coffee, or matcha.</p>
     <p>Choose your drinks and toppings for your special event.</p>
-    <div class="ctas">
-      <a class="pill pill--solid" href="#book">Book us</a>
-      <a class="pill pill--outline" href="menu.html">View menu</a>
-    </div>
   </div>
+  <div class="ctas tap__ctas">
+    <a class="pill pill--solid" href="#book">Book us</a>
+    <a class="pill pill--outline" href="#how-it-works">See how it works</a>
+  </div>
+
 </section>
 
 <section class="how" id="how-it-works" aria-labelledby="how-title">
@@ -114,27 +115,29 @@
   <p class="how__kicker">Build your own beverage bar!</p>
   <p class="how__intro">The Beve Bar is a mobile beverage cart featuring 3 to 4 beverage taps and up to 6 topping options. You’re welcome to mix and match selections from our tea, matcha, coffee, and specialty menus to curate a custom menu that best fits your event.</p>
   <ol class="how__steps">
-    <li class="how__step">
+    <li class="how__step how__step--one">
+      <div class="how__main">
       <svg class="how__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 16h22l-2.6 24.2a2 2 0 0 1-2 1.8H17.6a2 2 0 0 1-2-1.8z"/><path d="M11 16h26"/><path d="M27 16 31 5h5"/><path d="M15.2 26h17.6"/></svg>
       <p class="how__num">Step one</p>
       <h3>Select up to 3–4 drinks</h3>
       <p class="how__note">Tea, matcha, and/or coffee.</p>
+      </div>
+      <div class="how__sugar">
+        <h3>Sugar level</h3>
+        <p class="how__note">Our drinks are made with regular 100% sweetness (unless stated otherwise). If you would like it less sweet, please let us know which level!</p>
+        <ul>
+          <li><b>100%</b> Regular sweet</li>
+          <li><b>75%</b> Less sweet</li>
+          <li><b>50%</b> Half sweet</li>
+          <li><b>25%</b> Slight sweet</li>
+        </ul>
+      </div>
     </li>
     <li class="how__step">
       <svg class="how__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="31" r="5"/><circle cx="29" cy="33" r="5"/><circle cx="23" cy="21" r="5"/><circle cx="35" cy="21" r="3.5"/><path d="M8 40c5 2.6 27 2.6 32 0"/><path d="M14 11.5l1.5-3 1.5 3"/><path d="M31 9.5l1-2 1 2"/></svg>
       <p class="how__num">Step two</p>
       <h3>Select up to 6 toppings</h3>
       <p class="how__note">Garnishes can be added separately on the side as additional toppings.</p>
-    </li>
-    <li class="how__step how__sugar">
-      <h3>Sugar level</h3>
-      <p class="how__note">Our drinks are made with regular 100% sweetness (unless stated otherwise). If you would like it less sweet, please let us know which level!</p>
-      <ul>
-      <li><b>100%</b> Regular sweet</li>
-      <li><b>75%</b> Less sweet</li>
-      <li><b>50%</b> Half sweet</li>
-      <li><b>25%</b> Slight sweet</li>
-      </ul>
     </li>
     <li class="how__step">
       <svg class="how__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h14l-1.8 20.3a1.8 1.8 0 0 1-1.8 1.7h-6.8a1.8 1.8 0 0 1-1.8-1.7z"/><path d="M26 18h14l-1.8 20.3a1.8 1.8 0 0 1-1.8 1.7h-6.8a1.8 1.8 0 0 1-1.8-1.7z"/><path d="M15 12V7"/><path d="M12.5 9.5h5"/><path d="M33 12V7"/><path d="M30.5 9.5h5"/></svg>
