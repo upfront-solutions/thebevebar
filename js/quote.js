@@ -23,7 +23,7 @@
     { id: 'wrap', name: 'Vinyl Wrap', note: '', price: 100, from: true },
     { id: 'garland', name: 'Balloon Garland', note: '', price: 250, from: true }
   ];
-  var EVENT_TYPES = ['Wedding', 'Birthday Party', 'Corporate Event', 'Community/School Event', 'Holiday/Seasonal Celebration', 'Special Occasion', 'Other'];
+  var EVENT_TYPES = ['Wedding', 'Birthday Party', 'Corporate Event', 'Baby/Bridal Shower', 'Community/School Event', 'Holiday/Seasonal Celebration', 'Special Occasion', 'Other'];
   var SERVICES = ['Full Service (boba-rista on site)', 'Self-Serve Cart (DIY)', 'Cup Catering (drinks delivery only)', 'By the Gallon', 'Cart Rental Only (no drinks)'];
   var SPACES = ['Indoors', 'Outdoors', 'Both', "Haven't decided"];
   var HEARD = ['Instagram', 'Google Search', 'Word of Mouth', 'Event/Festival', 'Other'];
@@ -104,7 +104,7 @@
       if (pkg) {
         add(pkg.name + ' (' + pkg.cups + ' cups, ' + size + ')', pkg.price[size]);
         var xc = extraCups();
-        if (xc) add(xc + ' extra cups × ' + money(CUP[size]) + ' (' + size + ')', xc * CUP[size]);
+        if (xc) add(xc + ' additional cups × ' + money(CUP[size]) + ' (' + size + ')', xc * CUP[size]);
       } else {
         add('Cart rental (2 hrs, setup, breakdown & delivery)', CART_RENTAL);
         var cups = Math.max(parseInt(f.customCups, 10) || MIN_CUPS, MIN_CUPS);
@@ -149,7 +149,7 @@
         address: f.address, milesFromAnaheim: f.miles == null ? '' : f.miles, eventSpace: f.eventSpace,
         serviceType: f.serviceType, cupSize: f.cupSize,
         package: f.packageChoice === 'custom' ? 'À la carte' : (PACKAGES[f.packageChoice] || {}).name || '',
-        customCups: f.packageChoice === 'custom' ? f.customCups : (extraCups() ? '+' + extraCups() + ' extra' : ''),
+        customCups: f.packageChoice === 'custom' ? f.customCups : (extraCups() ? '+' + extraCups() + ' additional' : ''),
         baristas: f.baristas, kegSwaps: f.kegSwaps,
         partea_jugs: byGallon() ? f.jugs : 0, addon_bundles: byGallon() ? f.bundles : 0,
         customizations: packsText().concat(f.customizations.map(function (id) { return CUSTOM.filter(function (c) { return c.id === id; })[0].name; })).join(', '),
@@ -226,6 +226,7 @@
         h += field('Indoor or outdoor?', chips('eventSpace', SPACES), 'Select one');
       } else if (page === 2) {
         h += '<h3>Your drinks</h3>';
+        h += '<p class="sub">Drinks and toppings are included. You’ll choose your flavors after your booking is confirmed: up to 4 drinks and up to 6 toppings.</p>';
         h += field('Type of service', '<select class="in" data-k="serviceType"><option value="">Choose one</option>' + SERVICES.map(function (v) {
           return '<option' + (f.serviceType === v ? ' selected' : '') + '>' + v + '</option>';
         }).join('') + '</select>', 'Select one');
@@ -238,7 +239,9 @@
         }).join('') +
           '<button type="button" class="copt' + (f.packageChoice === 'custom' ? ' on' : '') + '" data-pick="packageChoice" data-v="custom"><span><b>À la carte</b><small>' + money(CART_RENTAL) + ' cart rental + ' + money(CUP[size]) + '/cup · 50 cup minimum</small></span><span class="tag">from ' + money(CART_RENTAL + MIN_CUPS * CUP[size]) + '</span></button></div>' +
           (f.packageChoice === 'custom' ? '<div class="fld"><span class="lbl">How many cups? <span class="opt">(50 minimum)</span></span>' + counter('customCups', 50, 5000, 10, { typable: true, ph: 'Type or tap +', label: 'Number of cups' }) + '</div>' : '') +
-          (PACKAGES[f.packageChoice] ? '<div class="fld"><span class="lbl">Extra cups <span class="opt">(optional, ' + money(CUP[size]) + ' each)</span></span>' + counter('extraCups', 0, 5000, 10, { typable: true, ph: '0', label: 'Extra cups' }) + '</div>' : ''), 'Select one');
+          (PACKAGES[f.packageChoice] ? '<div class="fld"><span class="lbl">Additional cups/servings <span class="opt">(optional, ' + money(CUP[size]) + ' each)</span></span>' +
+            (guests() > PACKAGES[f.packageChoice].cups ? '<p class="hint" style="margin:0 0 8px">You have ' + guests() + ' guests. Add ' + (guests() - PACKAGES[f.packageChoice].cups) + ' cups so each guest can get one!</p>' : '') +
+            counter('extraCups', 0, 5000, 10, { typable: true, ph: '0', label: 'Additional cups' }) + '</div>' : ''), 'Select one');
       } else if (page === 3) {
         var mb = minBaristas();
         if (f.baristas < mb) f.baristas = mb;
@@ -272,7 +275,7 @@
         }).join('') + '<div class="total"><span>Estimated total*</span><span>' + money(pr.total) + '</span></div></div>';
         h += '<p class="summary">' + esc(f.eventType) + ' · ' + esc(prettyDate(f.eventDate)) + ' · ' + esc(clock(+f.start)) + ' to ' + esc(clock(+f.start + f.hours * 60)) +
           ' · ' + esc(f.guests) + ' guests<br>' + esc(f.address) + '</p>';
-        h += '<p class="fine">*This is an estimate. Final pricing is confirmed by our team. A 50% deposit is required to secure your booking. Cancellations made 7 days prior to the event receive a full refund.</p>';
+        h += '<p class="fine">*This is an estimate. Final pricing is confirmed by our team. A 50% non-refundable deposit secures your date, and the balance is due by the day of the event. Cancellations made in writing at least 7 days before the event can transfer the deposit to a new date.</p>';
       }
       return h;
     }

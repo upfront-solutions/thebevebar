@@ -8,7 +8,7 @@ const SITE = "https://thebevebar.com";
 const EMAIL = "thebevebar@gmail.com";
 const IG = "https://instagram.com/thebevebar";
 
-const C = { cream: "#ece5dd", creamLight: "#f6f2ed", ink: "#1a1a1a", text: "#333333", muted: "#7a736c", line: "#e4ddd4" };
+const C = { cream: "#FAF9F6", creamLight: "#FAF9F6", ink: "#1a1a1a", text: "#333333", muted: "#7a736c", line: "#e4ddd4" };
 const SERIF = "Baskerville, 'Libre Baskerville', Georgia, 'Times New Roman', serif";
 const SANS = "'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif";
 
@@ -98,15 +98,39 @@ function customerEmail(d, items, total) {
   <p style="margin:0 0 6px;font-family:${SANS};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${C.muted};">Your estimate</p>
   ${breakdown(items, total)}
   <p style="margin:16px 0 0;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted};">
-  *This is an estimate. Final pricing is confirmed by our team. A 50% deposit is required to secure your booking.
-  Cancellations made 7 days prior to the event receive a full refund.</p>
+  *This is an estimate. Final pricing is confirmed by our team.</p>
+</td></tr>
+<tr><td style="padding:28px 32px 0;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${C.line};">
+  <tr><td align="center" style="padding:24px 22px;">
+    <p style="margin:0;font-family:${SERIF};font-style:italic;font-size:22px;color:${C.ink};">Here’s your menu!</p>
+    <p style="margin:10px 0 0;font-family:${SANS};font-size:14px;line-height:1.65;color:${C.text};">
+    Drinks and toppings are included. You’ll choose up to 4 drinks and up to 6 toppings after your booking is confirmed.</p>
+    <p style="margin:16px 0 0;">${button(`${SITE}/menu`, "View menu", true)}</p>
+  </td></tr></table>
 </td></tr>
 <tr><td align="center" style="padding:30px 32px 8px;">
   ${button(`mailto:${EMAIL}?subject=${encodeURIComponent("My Beve Bar quote")}`, "Reply to book", true)}
-  ${button(`${SITE}/menu`, "View menu", false)}
+</td></tr>
+<tr><td style="padding:18px 32px 0;">
+  <p style="margin:0 0 6px;font-family:${SANS};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${C.muted};">Deposit &amp; payment</p>
+  <p style="margin:0;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted};">
+  A 50% deposit is required to secure the date and time of your event. The remaining balance is due by the day of the event.
+  Payments are accepted via Zelle, Venmo, or cash. Deposits are non-refundable.</p>
+  <p style="margin:14px 0 6px;font-family:${SANS};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:${C.muted};">Cancellations</p>
+  <p style="margin:0;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.muted};">
+  Cancellations must be made in writing at least seven (7) days before the event for the deposit to be transferable to a new date.
+  Deposits are non-transferable for cancellations made within seven (7) days of the event.
+  In the event The Beve Bar is unable to fulfill a confirmed booking due to circumstances on our end, all deposits and payments received will be fully refunded, excluding tasting fees, if applicable.</p>
 </td></tr>
 <tr><td align="center" style="padding:22px 32px 34px;">
   <p style="margin:0;font-family:${SERIF};font-style:italic;font-size:15px;color:${C.text};">Questions? Just reply to this email.</p>
+  <p style="margin:18px 0 0;font-family:${SANS};font-size:14px;line-height:1.6;color:${C.text};">Cheers,<br>
+  <b style="font-weight:600;">Kimberly Berry</b><br>
+  <span style="color:${C.muted};font-size:12px;">Event Coordinator · The Beve Bar</span></p>
+  <p style="margin:12px 0 0;font-family:${SANS};font-size:12px;line-height:1.7;color:${C.muted};">
+  Office: <a href="tel:+17149003287" style="color:${C.muted};text-decoration:none;">(714) 900-3287</a><br>
+  Hours: Monday–Thursday, 10:00 AM–5:00 PM · Event days: Friday–Sunday</p>
   <p style="margin:12px 0 0;font-family:${SANS};font-size:12px;letter-spacing:1px;color:${C.muted};">
   <a href="${IG}" style="color:${C.muted};text-decoration:none;">@thebevebar</a> &nbsp;·&nbsp;
   <a href="mailto:${EMAIL}" style="color:${C.muted};text-decoration:none;">${EMAIL}</a></p>
