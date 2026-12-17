@@ -657,7 +657,7 @@ textarea.in { height: 96px; padding: 12px 14px; resize: vertical; line-height: 1
 .faq__item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
 .faq__item p { margin: 0 0 20px; font-size: 14.5px; line-height: 1.6; max-width: 60ch; }
 
-#book, #faq { scroll-margin-top: calc(var(--nav-h) + 76px); }
+#book, #faq, #how-it-works { scroll-margin-top: calc(var(--nav-h) + 76px); }
 
 @media (max-width: 600px) {
   .event, .event--flip { grid-template-columns: 1fr; }
