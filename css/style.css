@@ -909,3 +909,7 @@ h2.t-script, .t-script { margin: 0; font-family: var(--script); font-weight: 400
 /* Custom menus + who we serve text runs as wide as the event rows */
 .custom__copy p, .serve p { max-width: min(100%, 760px); }
 @media (max-width: 900px) { .custom > *, .custom__copy p, .serve p { max-width: 100%; } .serve { padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); } }
+/* Sugar note: even lines on desktop, same width as step two's note on phones */
+.how__step--one .how__sugar .how__note { text-wrap: balance; }
+@media (min-width: 641px) { .how__step--one .how__sugar .how__note { max-width: 40ch; } }
+@media (max-width: 640px) { .how__step--one .how__sugar .how__note { max-width: 34ch; font-size: 15.5px; text-wrap: pretty; } .how__step--one .how__sugar { padding-right: 18px; } .how__step .how__note { max-width: 34ch; } }
