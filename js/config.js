@@ -6,5 +6,5 @@ window.BEVE_CONFIG = {
   sheetUrl: 'https://script.google.com/macros/s/AKfycbwir3cgNBPHIZn0SJlo5S3EYO04n3PNWhgo2rCmOM8_krGo_6V_0k_53ngTe9lzrOG6/exec',
   // instagramFeed: paste your Behold "JSON feed" link here (behold.so). The homepage
   // Instagram squares will show your latest 6 posts automatically.
-  instagramFeed: ''
+  instagramFeed: 'https://feeds.behold.so/l5trm7n9oh3vPcsCMF9l'
 };
